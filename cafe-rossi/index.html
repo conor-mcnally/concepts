@@ -23,7 +23,6 @@
   <header class="top">
     <nav aria-label="Main">
       <a href="#menu">Menu</a>
-      <a href="#book">Book a table</a>
       <a href="#find-us">Find us</a>
     </nav>
     <a class="tel" href="tel:+442897561146">028 9756 1146</a>
@@ -138,23 +137,13 @@
       </div>
     </section>
 
-    <section class="book" id="book">
-      <div class="wrap book-grid">
+    <section class="call" id="call">
+      <div class="wrap call-grid">
+        <h2>Call us</h2>
         <div>
-          <h2>Book a table</h2>
-          <p>Pick a day and time. For a big group, or a table today, it’s quicker to ring.</p>
+          <p>Planning a visit or bringing a group? Give us a ring.</p>
           <p><a class="big-tel" href="tel:+442897561146">028 9756 1146</a></p>
         </div>
-        <form id="booking">
-          <label>Date <input type="date" name="date" required></label>
-          <label>Time <select name="time" required></select></label>
-          <label>People
-            <select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-          </label>
-          <label>Name <input type="text" name="name" autocomplete="name" required></label>
-          <button type="submit">Request this table</button>
-          <p class="result" id="result" role="status">This is a preview, so the form doesn’t send anything yet.</p>
-        </form>
       </div>
     </section>
 
@@ -183,7 +172,7 @@
           </ul>
         </div>
         <!-- Opening hours: change the text AND data-open/data-close (24-hour) together.
-             The open-now line and the booking times both read from here. -->
+             The open-now line reads from here. -->
         <table class="hours">
           <caption>Opening hours</caption>
           <tbody>
