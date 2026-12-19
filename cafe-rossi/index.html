@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Concept preview: replace the title and descriptions when the café approves the site -->
+  <title>Unofficial website concept for Café Rossi</title>
+  <meta name="description" content="A design concept by Conor McNally. This is not the official website of Café Rossi.">
+  <meta property="og:title" content="Unofficial website concept for Café Rossi">
+  <meta property="og:description" content="A design concept by Conor McNally. This is not the official website of Café Rossi.">
+  <!-- Concept preview: remove this line when the café approves the site -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="theme-color" content="#b3201c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body data-service="day">
+  <!-- Concept preview: remove this strip when the café approves the site -->
+  <p class="concept">Concept design: not the official website. Sample menu and hours from public listings.</p>
+
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#book">Book a table</a>
+      <a href="#find-us">Find us</a>
+    </nav>
+    <a class="tel" href="tel:+442897561146">028 9756 1146</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="title">
+        <!-- The lamp is the dot on the last i -->
+        <h1 aria-label="Café Rossi"><span aria-hidden="true">Café Ross<span class="i">ı<svg class="lamp" viewBox="0 0 200 124" aria-hidden="true"><path d="M100-4000V4" stroke="var(--ink)" stroke-width="4"/><path d="M88 0h24l6 22H82Z" fill="var(--ink)"/><path d="M20 86c4-44 38-66 80-66s76 22 80 66Z" fill="#b3201c"/><path d="M20 86h160v8H20z" fill="#8a1512"/><path class="bulb" d="M76 94h48c0 16-10 26-24 26s-24-10-24-26Z"/></svg></span></span></h1>
+        <p class="lede">
+          <span class="day">Breakfast and lunch on Main Street, Ballynahinch</span>
+          <span class="evening">Evening meals on Main Street, Ballynahinch</span>
+        </p>
+        <div class="switch" role="group" aria-label="Show the café by day or evening">
+          <button type="button" data-set="day" aria-pressed="true">Day</button>
+          <button type="button" data-set="evening" aria-pressed="false">Evening</button>
+        </div>
+        <p class="status" id="status">Open seven days</p>
+      </div>
+
+      <!-- The table. Everything stands on y=300. -->
+      <svg class="table-top" viewBox="0 0 1200 300" aria-hidden="true">
+        <g class="day">
+          <!-- teapot -->
+          <path d="M300 220c34-10 30-52 58-54-8 16-10 70-56 88Z" fill="#8fb3c7"/>
+          <path d="M176 196c-50-12-56 68 2 66" fill="none" stroke="#8fb3c7" stroke-width="15"/>
+          <path d="M166 236c0-44 30-66 72-66s72 22 72 66c0 38-18 64-28 64h-88c-10 0-28-26-28-64Z" fill="#fff"/>
+          <path d="M166 232c24 14 120 14 144 0l-2 24c-30 14-110 14-140 0Z" fill="#b3201c"/>
+          <path d="M194 176c4-22 84-22 88 0Z" fill="#8fb3c7"/><circle cx="238" cy="150" r="11" fill="#b3201c"/>
+          <!-- cup -->
+          <ellipse cx="455" cy="294" rx="82" ry="7" fill="#8fb3c7"/>
+          <path d="M510 222h10c34 0 30 46-6 44h-14" fill="none" stroke="#fff" stroke-width="11"/>
+          <path d="M392 208h126c0 50-18 82-40 82h-46c-22 0-40-32-40-82Z" fill="#fff"/>
+          <path d="M392 208h126l-1 14H393Z" fill="#b3201c"/>
+          <g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M434 190c-14-18 14-26 0-46"/><path d="M474 190c-14-18 14-26 0-46"/></g>
+          <!-- toasted sandwich -->
+          <ellipse cx="700" cy="292" rx="142" ry="8" fill="#fff"/>
+          <g transform="translate(0 -4)">
+            <path d="M594 286 700 150l6 136Z" fill="#d99a4e"/><path d="M706 286V150l110 136Z" fill="#c4813a"/>
+            <path d="m612 286 88-112 5 112Z" fill="#f6dfae"/><path d="M712 286V176l86 110Z" fill="#f6dfae"/>
+            <path d="m622 274 78-8v12l-80 8ZM712 264l72 10 10 12-82-8Z" fill="#b3201c"/>
+            <path d="m634 258 66-8v10l-72 8ZM712 248l60 10 8 10-68-10Z" fill="#6f9a4a"/>
+            <path d="m648 240 52-6v10l-58 8ZM712 232l48 10 8 10-56-10Z" fill="#f4b63f"/>
+            <path d="M703 88v76" stroke="#3a0d12" stroke-width="4"/><path d="M703 88h44l-12 13 12 13h-44Z" fill="#b3201c"/>
+          </g>
+          <!-- sauces -->
+          <path d="M900 196h46v96c0 5-3 8-8 8h-30c-5 0-8-3-8-8Z" fill="#b3201c"/><path d="M906 196c0-16 12-18 14-44h6c2 26 14 28 14 44Z" fill="#8a1512"/>
+          <path d="M960 206h46v86c0 5-3 8-8 8h-30c-5 0-8-3-8-8Z" fill="#6a3521"/><path d="M966 206c0-16 12-18 14-44h6c2 26 14 28 14 44Z" fill="#3a0d12"/>
+          <path d="M908 226h30v34h-30zM968 236h30v30h-30z" fill="#fff" opacity=".85"/>
+        </g>
+        <g class="evening">
+          <!-- pepper mill -->
+          <path d="M214 300c0-30 16-40 12-76-2-18-12-22-12-38h56c0 16-10 20-12 38-4 36 12 46 12 76Z" fill="#8c4a2b"/>
+          <path d="M214 178h56v8h-56z" fill="#e8b15a"/><path d="M216 176c0-26 12-34 26-34s26 8 26 34Z" fill="#8c4a2b"/><circle cx="242" cy="134" r="9" fill="#e8b15a"/>
+          <!-- candle -->
+          <ellipse cx="400" cy="293" rx="52" ry="7" fill="#e8b15a"/><path d="M380 270h40v22h-40z" fill="#e8b15a"/>
+          <path d="M386 168h28v104h-28z" fill="#fbe4d8"/><path d="M386 168h10c0 16-2 30-5 30s-5-8-5-30Z" fill="#fff"/>
+          <path d="M400 168v-12" stroke="#2b0a10" stroke-width="3"/>
+          <g class="flame"><path d="M400 98c22 30 16 60 0 60s-22-30 0-60Z" fill="#ffb13d"/><path d="M400 124c10 16 8 32 0 32s-10-16 0-32Z" fill="#fff3c9"/></g>
+          <!-- burger -->
+          <ellipse cx="665" cy="292" rx="178" ry="8" fill="#fbe4d8"/>
+          <path d="M510 286c-4-18 4-22 22-22h160c18 0 26 4 22 22Z" fill="#d6913f"/>
+          <path d="M506 244h212c12 0 12 22 0 22H506c-12 0-12-22 0-22Z" fill="#5a2a1b"/>
+          <path d="M508 236h208l-22 12-20 16-26-16H508Z" fill="#f4b63f"/>
+          <path d="M498 226c14-10 24 4 38-4s26 6 40-2 26 6 40-2 24 6 38 0 22 6 34-2 22 2 34 8c0 14-16 10-28 12H520c-14 0-24 0-22-10Z" fill="#7fae52"/>
+          <path d="M514 212h196v12H514z" fill="#d93a2b"/>
+          <path d="M508 212c0-56 44-78 104-78s104 22 104 78Z" fill="#e2a04d"/>
+          <g fill="#fbe4d8"><ellipse cx="570" cy="168" rx="7" ry="4"/><ellipse cx="602" cy="152" rx="7" ry="4"/><ellipse cx="640" cy="160" rx="7" ry="4"/><ellipse cx="672" cy="182" rx="7" ry="4"/><ellipse cx="612" cy="180" rx="7" ry="4"/></g>
+          <g fill="#f4c65c"><path d="M742 208h15v80h-15z" transform="rotate(-8 750 248)"/><path d="M762 190h15v98h-15z"/><path d="M780 204h15v84h-15z" transform="rotate(7 788 246)"/><path d="M798 214h15v74h-15z" transform="rotate(14 806 250)"/></g>
+          <path d="M734 236h92l-10 54h-72Z" fill="#b3201c"/><path d="M734 236h92l-2 11h-88Z" fill="#8a1512"/>
+          <!-- glass -->
+          <path d="M930 160h76l-8 132c0 5-3 8-8 8h-44c-5 0-8-3-8-8Z" fill="#fbe4d8" opacity=".28"/>
+          <path d="M934 206h68l-5 82c0 4-2 6-6 6h-46c-4 0-6-2-6-6Z" fill="#a9cbd8" opacity=".75"/>
+          <path d="M950 220h20v18h-20zM972 232h18v17h-18z" fill="#fff" opacity=".7"/>
+        </g>
+      </svg>
+      <div class="cloth" aria-hidden="true"></div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2><span class="day">By day</span><span class="evening">In the evening</span></h2>
+          <div class="switch" role="group" aria-label="Choose a menu">
+            <button type="button" data-set="day" aria-pressed="true">Day</button>
+            <button type="button" data-set="evening" aria-pressed="false">Evening</button>
+          </div>
+        </div>
+
+        <div class="courses day">
+          <section><h3>Breakfast</h3>
+            <ul><li>Mini fry</li><li>Scones</li></ul></section>
+          <section><h3>Lunch</h3>
+            <ul><li>Toasted sandwich</li><li>Sandwich and chips</li><li>Steak sandwich</li><li>Chicken wrap</li><li>Potato and leek soup</li></ul></section>
+          <section><h3>Something sweet</h3>
+            <ul><li>Traybakes</li><li>Chocolate fudge cake</li><li>Apple crumble</li></ul></section>
+        </div>
+
+        <div class="courses evening">
+          <section><h3>Burgers and grill</h3>
+            <ul><li>Famous Rossi burger</li><li>Smoky Joe chicken burger</li><li>Vegan burger</li><li>Sticky BBQ baby rack of ribs</li><li>Pepper steak</li><li>Honey-glazed pork chops</li></ul></section>
+          <section><h3>Classics and pasta</h3>
+            <ul><li>Cod and chips</li><li>Sausage and mash</li><li>Chicken goujons</li><li>Pasta carbonara</li><li>Pesto, mushroom and spinach penne</li></ul></section>
+          <section><h3>Dessert</h3>
+            <ul><li>Warm chocolate brownie with ice cream</li><li>Chocolate fudge cake</li><li>Apple crumble</li></ul></section>
+        </div>
+
+        <p class="note">There’s a kids’ menu too, and you can order to take away. Ring <a href="tel:+442897561146">028 9756 1146</a> about allergies or today’s specials.</p>
+      </div>
+    </section>
+
+    <section class="book" id="book">
+      <div class="wrap book-grid">
+        <div>
+          <h2>Book a table</h2>
+          <p>Pick a day and time. For a big group, or a table today, it’s quicker to ring.</p>
+          <p><a class="big-tel" href="tel:+442897561146">028 9756 1146</a></p>
+        </div>
+        <form id="booking">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <select name="time" required></select></label>
+          <label>People
+            <select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+          </label>
+          <label>Name <input type="text" name="name" autocomplete="name" required></label>
+          <button type="submit">Request this table</button>
+          <p class="result" id="result" role="status">This is a preview, so the form doesn’t send anything yet.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="wrap reviews-grid">
+        <p class="score"><strong>4.5</strong> out of 5 from about 680 Google reviews</p>
+        <figure>
+          <blockquote>“Felt like really genuine family ran restaurant with staff that cared.”</blockquote>
+          <figcaption>Daniel C, Google review</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Second time eating at Café Rossi and again the best Cod and chips.”</blockquote>
+          <figcaption>Mo Chára1919, Google review</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="find" id="find-us">
+      <div class="wrap find-grid">
+        <div>
+          <h2>Find us</h2>
+          <address>1 Main Street<br>Ballynahinch<br>BT24 8DN</address>
+          <ul class="links">
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Rossi+1+Main+Street+Ballynahinch+BT24+8DN">Get directions</a></li>
+            <li><a href="https://www.facebook.com/CafeRossiBallynahinch">Café Rossi on Facebook</a></li>
+          </ul>
+        </div>
+        <!-- Opening hours: change the text AND data-open/data-close (24-hour) together.
+             The open-now line and the booking times both read from here. -->
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr data-day="1" data-open="10:00" data-close="19:00"><th scope="row">Monday</th><td>10am – 7pm</td></tr>
+            <tr data-day="2" data-open="10:00" data-close="19:00"><th scope="row">Tuesday</th><td>10am – 7pm</td></tr>
+            <tr data-day="3" data-open="10:00" data-close="19:00"><th scope="row">Wednesday</th><td>10am – 7pm</td></tr>
+            <tr data-day="4" data-open="10:00" data-close="19:00"><th scope="row">Thursday</th><td>10am – 7pm</td></tr>
+            <tr data-day="5" data-open="10:00" data-close="20:00"><th scope="row">Friday</th><td>10am – 8pm</td></tr>
+            <tr data-day="6" data-open="09:00" data-close="20:00"><th scope="row">Saturday</th><td>9am – 8pm</td></tr>
+            <tr data-day="0" data-open="10:00" data-close="19:00"><th scope="row">Sunday</th><td>10am – 7pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Unofficial concept, not connected with Café Rossi.</p>
+    <p>Concept by <a href="https://conor-mcnally.github.io/">Conor McNally</a></p>
+  </footer>
+</body>
+</html>

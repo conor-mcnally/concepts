@@ -1,0 +1,119 @@
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root { --red: #b3201c; --red-deep: #8a1512; --gutter: clamp(1.25rem, 4vw, 4rem); }
+/* The whole page has two looks: daylight, and lamps on */
+body { --bg: #cfe2ec; --ink: #3a0d12; --accent: #b3201c; --panel: #ffffff; --line: #3a0d1226; color-scheme: light; }
+body[data-service="evening"] { --bg: #2b0a10; --ink: #fbe4d8; --accent: #ff8163; --panel: #3b1018; --line: #fbe4d82e; color-scheme: dark; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 3rem; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.55 "Hanken Grotesk", system-ui, sans-serif; background: var(--bg); color: var(--ink); transition: background-color .6s, color .6s; }
+h1, h2 { font-family: "Bodoni Moda", Didot, Georgia, serif; font-weight: 700; color: var(--accent); transition: color .6s; }
+a { color: inherit; text-underline-offset: .2em; }
+ul { list-style: none; padding: 0; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Only the chosen service shows */
+body[data-service="day"] .evening, body[data-service="evening"] .day { display: none; }
+
+.concept { position: sticky; top: 0; z-index: 10; background: #3a0d12; color: #fbe4d8; font-size: .875rem; text-align: center; padding: .5rem 1rem; }
+
+.top { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding: 1.25rem var(--gutter); font-weight: 600; font-size: 1rem; position: relative; z-index: 2; }
+.top nav { display: flex; gap: 1.75rem; }
+.top a { text-decoration: none; padding: .25rem 0; }
+.top a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(calc(100svh - 6.25rem), 58rem); margin-top: -4.25rem; padding-top: 4.25rem; }
+.title { text-align: center; padding: clamp(1rem, 4vh, 3rem) var(--gutter) 1.5rem; position: relative; z-index: 1; margin: auto 0; }
+h1 { font-size: clamp(4.25rem, 17.5vw, 17rem); line-height: .9; letter-spacing: -.045em; white-space: nowrap; }
+.lede { font-size: clamp(1.125rem, 1.6vw, 1.375rem); margin-top: 1.25rem; }
+.switch { display: inline-flex; border: 2px solid var(--accent); border-radius: 999px; padding: .25rem; margin-top: 1.25rem; }
+.switch button { border: 0; background: none; color: var(--ink); font-weight: 600; padding: .55rem 1.5rem; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.status { margin-top: .9rem; font-weight: 600; font-size: 1rem; }
+
+.i { position: relative; display: inline-block; }
+.lamp { position: absolute; left: 50%; bottom: .69em; width: .5em; height: .31em; margin-left: -.265em; overflow: visible; }
+.bulb { fill: #fff; transition: fill .6s; }
+[data-service="evening"] .bulb { fill: #ffe3a1; }
+.glow { position: absolute; top: 0; right: 0; width: 70vw; height: 100%; opacity: 0; transition: opacity .8s; pointer-events: none;
+  background: radial-gradient(ellipse 60% 75% at 83% 24%, #ffb65a66, #ffb65a1f 45%, transparent 70%); }
+[data-service="evening"] .glow { opacity: 1; }
+
+.table-top { --h: clamp(9.5rem, 28vh, 19rem); display: block; flex: none; align-self: center; height: var(--h); width: calc(var(--h) * 4); position: relative; z-index: 1; }
+.flame { transform-origin: 400px 158px; animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: none; } 30% { transform: scale(.94, 1.06) skewX(2deg); } 60% { transform: scale(1.04, .95) skewX(-2deg); } }
+.cloth { height: clamp(5rem, 12vh, 8rem); --s: clamp(1.25rem, 2vw, 2rem); background-color: #fff; position: relative; z-index: 1;
+  background-image: linear-gradient(90deg, #b3201c8c 50%, transparent 50%), linear-gradient(#b3201c8c 50%, transparent 50%);
+  background-size: calc(var(--s) * 2) calc(var(--s) * 2); border-top: 4px solid var(--red-deep); }
+[data-service="evening"] .cloth { background-color: #e9b9a4; }
+
+/* Menu */
+.wrap { max-width: 82rem; margin: 0 auto; padding: clamp(4rem, 9vw, 7.5rem) var(--gutter); }
+h2 { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.menu { background: var(--panel); transition: background-color .6s; }
+.menu-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.menu-head .switch { margin-top: 0; }
+[data-service="evening"] .switch button[aria-pressed="true"] { color: #2b0a10; }
+[data-service="day"] .switch button[aria-pressed="true"] { color: #fff; }
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+.courses h3 { font-size: 1.125rem; font-weight: 700; padding-bottom: .75rem; border-bottom: 2px solid var(--accent); }
+.courses li { font-family: "Bodoni Moda", Didot, Georgia, serif; font-size: clamp(1.375rem, 1.9vw, 1.75rem); font-weight: 500; line-height: 1.2; padding: .8rem 0; border-bottom: 1px solid var(--line); text-wrap: balance; }
+.note a { white-space: nowrap; }
+.note { margin-top: 3rem; max-width: 60ch; }
+
+/* Booking */
+.book { background: var(--red); color: #fff; }
+.book h2 { color: #fff; margin-bottom: 1.5rem; }
+.book p { max-width: 36ch; }
+.big-tel { font-family: "Bodoni Moda", Didot, Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; display: inline-block; margin-top: 1rem; white-space: nowrap; }
+.book-grid, .find-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; color-scheme: light; }
+label { font-weight: 600; font-size: 1rem; display: grid; gap: .4rem; min-width: 0; }
+input, select { width: 100%; min-width: 0; height: 3.25rem; padding: 0 .9rem; border: 0; border-radius: .35rem; background: #fff; color: #3a0d12; font-size: 1.0625rem; -webkit-appearance: none; appearance: none; }
+select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%233a0d12' stroke-width='2'/%3E%3C/svg%3E") right 1rem center / .75rem no-repeat; padding-right: 2.5rem; }
+form button { grid-column: 1 / -1; height: 3.5rem; border: 0; border-radius: 999px; background: #3a0d12; color: #fff; font-weight: 700; cursor: pointer; }
+form button:hover { background: #fff; color: #3a0d12; }
+.book .result { grid-column: 1 / -1; max-width: none; font-size: 1rem; }
+
+/* Reviews */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding-bottom: 0; }
+.score strong { display: block; font: 700 clamp(4.5rem, 9vw, 8rem)/.85 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: -.04em; color: var(--accent); margin-bottom: 1rem; }
+.score { max-width: 16ch; font-weight: 600; }
+blockquote { font: italic 500 clamp(1.5rem, 2.2vw, 2rem)/1.25 "Bodoni Moda", Didot, Georgia, serif; text-wrap: pretty; }
+figcaption { margin-top: .9rem; font-size: 1rem; }
+
+/* Find us */
+address { font-style: normal; font-size: 1.375rem; line-height: 1.4; margin-top: 1.5rem; }
+.links { margin-top: 1.25rem; font-weight: 600; }
+.links a { display: inline-block; padding: .3rem 0; }
+.hours { width: 100%; border-collapse: collapse; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.hours caption { text-align: left; font-weight: 700; padding-bottom: .75rem; }
+.hours th { text-align: left; font-weight: 400; }
+.hours td { text-align: right; }
+.hours th, .hours td { padding: .6rem .75rem; border-top: 1px solid var(--line); }
+.hours .today { background: var(--red); color: #fff; }
+.hours .today > * { font-weight: 700; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.5rem var(--gutter) 2rem; font-size: 1rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .courses, .reviews-grid, .book-grid, .find-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .title { padding-top: 4rem; padding-bottom: 2.5rem; }
+  .glow { width: 100%; background: radial-gradient(ellipse 80% 60% at 88% 26%, #ffb65a66, #ffb65a1f 45%, transparent 70%); }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.0625rem; }
+  .top nav { gap: 1.1rem; }
+  .top .tel { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flame { animation: none; }
+  body, h1, h2, .menu, .bulb, .glow { transition: none; }
+}
